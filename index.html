@@ -551,23 +551,40 @@
   <section id="tips" class="cine-white">
     <div class="wrap cine-tips">
       <div class="cine-head">
-        <p class="cine-eye">Tip sharing</p>
-        <h2 class="cine-h2" style="max-width: 14ch">Tips, shared fairly.</h2>
-        <p class="cine-lead">Type in the day's cash and card tips. TEAM MATE shares them among everyone who worked that day, from their approved hours.</p>
+        <p class="cine-eye">Tip pool</p>
+        <h2 class="cine-h2" style="max-width: 14ch">One tip pool, shared fairly.</h2>
+        <p class="cine-lead">Type in the day's cash and card tips. TEAM MATE pools them and shares them among everyone who worked that day, from their approved hours.</p>
         <ul class="cine-ticks">
-          <li>Share by hours worked, by hours with a weighting for each role, or in equal shares.</li>
+          <li>Share the pool by hours worked, by hours with a weighting for each role, or in equal shares.</li>
           <li>Leave out managers, or anyone else you choose.</li>
           <li>Every cent is handed out, and each person sees their own share in the app.</li>
           <li>Pay it from a printable list, or send it to Xero with the timesheets.</li>
         </ul>
         <p class="cine-note">$2.50 a person a month, on either plan. Your business pays the tips itself; TEAM MATE never holds the money.</p>
       </div>
-      <video class="cine-tips-video" data-band-video muted loop playsinline
-        preload="none" poster="assets/tip-pool-iphone-poster.jpg"
-        width="900" height="900"
-        aria-label="A phone shares a night's tips by hours worked: Maya, 8 hours, $240; Leo, 5 hours, $150; Amara, 3 hours, $90. Then Maya's own Timesheets screen shows My tips, $240.00.">
-        <source src="assets/tip-pool-iphone.mp4" type="video/mp4">
-      </video>
+      <div class="tp-stage" data-tip-pool role="img" aria-label="Example: Friday's tip pool at Yarra River Café is $480.00 for 16 approved hours. Shared by hours worked: Maya, 8 hours, $240.00; Leo, 5 hours, $150.00; Amara, 3 hours, $90.00. Maya's phone then shows My tips, $240.00.">
+        <div aria-hidden="true">
+          <div class="tp-pool">
+            <span class="tp-eye">Tip pool · Fri, 4 Sept</span>
+            <span class="tp-total">$480.00</span>
+            <span class="tp-sub">Cash and card · 16 approved hours</span>
+          </div>
+          <p class="tp-eye tp-by">Shared by hours worked</p>
+          <ul class="tp-rows">
+            <li class="tp-row tp-me" style="--f: .5; --i: 0"><span class="tp-av">MB</span><span class="tp-who"><b>Maya</b><span>8 hours</span></span><span class="tp-amt">$240.00</span><span class="tp-bar"><i></i></span></li>
+            <li class="tp-row" style="--f: .3125; --i: 1"><span class="tp-av">LP</span><span class="tp-who"><b>Leo</b><span>5 hours</span></span><span class="tp-amt">$150.00</span><span class="tp-bar"><i></i></span></li>
+            <li class="tp-row" style="--f: .1875; --i: 2"><span class="tp-av">AO</span><span class="tp-who"><b>Amara</b><span>3 hours</span></span><span class="tp-amt">$90.00</span><span class="tp-bar"><i></i></span></li>
+          </ul>
+          <div class="tp-phone ap">
+            <span class="tp-tag">Maya's phone · Timesheets</span>
+            <div class="tp-head"><span>My tips</span><span class="tp-num">$240.00</span></div>
+            <div class="ap-card tp-card">
+              <span class="ap-grey">Your share from the last week, from approved timesheets. Your venue pays them.</span>
+              <span class="tp-line"><span class="ap-grey">Fri, 4 Sept · Yarra River Café</span><span class="tp-num">$240.00</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -946,7 +963,7 @@
         <a href="/#product">Staff app</a>
         <a href="/#managers">For managers</a>
         <a href="/#how-it-works">How it works</a>
-        <a href="/#tips">Tip sharing</a>
+        <a href="/#tips">Tip pool</a>
         <a href="industries.html">All industries</a>
         <a href="pricing.html">Pricing</a>
         <a href="/#faq">Questions</a>
@@ -993,7 +1010,7 @@
     });
     st.addEventListener('pointerleave', function(){ tilt.style.transform = ''; });
   }
-  var groups = ['.logos .label', '.logo-row', '.cine-head > *', '.cine-tips-video', '#industries .section-head > *', '.cine-step', '.cine-plan', '.cine-note', '#faq .section-head > *', '#get-the-app h2', '#get-the-app .cine-cta-row', '#get-the-app p'];
+  var groups = ['.logos .label', '.logo-row', '.cine-head > *', '.tp-stage', '#industries .section-head > *', '.cine-step', '.cine-plan', '.cine-note', '#faq .section-head > *', '#get-the-app h2', '#get-the-app .cine-cta-row', '#get-the-app p'];
   groups.forEach(function(g){ document.querySelectorAll(g).forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--d', (i * 0.11) + 's'); }); });
   var watch = [].slice.call(document.querySelectorAll('.rv'));
   if ('IntersectionObserver' in window && !reduce) {
@@ -1006,6 +1023,11 @@
       if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
     }); }, { threshold: 0.25 });
     document.querySelectorAll('[data-band-video]').forEach(function(v){ vio.observe(v); });
+  }
+  // the tip pool story plays once it is on screen (settled state otherwise)
+  var tp = document.querySelector('[data-tip-pool]');
+  if (tp && !reduce && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function(es){ es.forEach(function(e){ tp.classList.toggle('is-play', e.isIntersecting); }); }, { threshold: 0.35 }).observe(tp);
   }
   size(); frame();
 })();

@@ -269,22 +269,59 @@ html.menu-open .nav-cine {
 .cine-note a { color: #0A0F1A; font-weight: 600; }
 .cine-note a:hover { color: #2B4DFF; }
 
-/* tip sharing (owner 2026-12-07): words on the left, the owner's square
-   iPhone film on the right in a rounded dark card (its own navy, so the
-   card edge matches the film) */
+/* tip pool (owner 2026-12-07): words on the left, the tip pool story on
+   the right, drawn in live text on a flat Ink panel (BRAND.md: no
+   gradients; dark surfaces #0A0F1A / #121826; blue text lifts to #8FA3FF;
+   Dot Blue fill only on Maya's share; tabular figures for pay) */
 .cine-tips { padding-top: 96px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: center; }
 .cine-lead { margin: 4px 0 0; font-size: 19px; line-height: 1.5; color: #4B5563; max-width: 46ch; }
 .cine-ticks { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.45; max-width: 52ch; }
 .cine-ticks li { position: relative; padding-left: 30px; }
 .cine-ticks li::before { content: ""; position: absolute; left: 0; top: .1em; width: 20px; height: 20px; border-radius: 50%; background: #E3E8FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.6' fill='none' stroke='%232B4DFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
-.cine-tips-video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; background: #081122; box-shadow: 0 24px 70px rgba(10, 15, 26, .22); }
+.tp-stage { background: #0A0F1A; color: #FFFFFF; border-radius: 28px; padding: 28px; box-shadow: 0 24px 70px rgba(10, 15, 26, .22); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.tp-eye { margin: 0; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #C4CAD6; }
+.tp-pool { display: flex; flex-direction: column; gap: 6px; }
+.tp-total { font-size: 56px; font-weight: 800; line-height: 1.02; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tp-sub { font-size: 15px; color: #C4CAD6; }
+.tp-by { margin: 24px 0 10px; }
+.tp-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tp-row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; column-gap: 12px; row-gap: 10px; align-items: center; background: #121826; border-radius: 14px; padding: 12px 16px; }
+.tp-av { width: 40px; height: 40px; border-radius: 50%; background: #1F2737; color: #C4CAD6; font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.tp-who b { display: block; font-size: 17px; font-weight: 700; }
+.tp-who span { font-size: 14px; color: #C4CAD6; }
+.tp-amt { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tp-bar { grid-column: 2 / 4; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+.tp-bar i { display: block; height: 100%; width: calc(var(--f) * 100%); border-radius: 99px; background: #8FA3FF; transform-origin: left; }
+.tp-me { background: #2B4DFF; }
+.tp-me .tp-who span { color: #D6DEFF; }
+.tp-me .tp-av { background: rgba(255, 255, 255, .2); color: #FFFFFF; }
+.tp-me .tp-bar { background: rgba(255, 255, 255, .28); }
+.tp-me .tp-bar i { background: #FFFFFF; }
+.tp-phone { margin-top: 16px; background: #FFFFFF; border-radius: 22px; padding: 16px 16px 18px; font-size: 15px; }
+.tp-tag { display: inline-block; margin-bottom: 12px; background: #0A0F1A; color: #FFFFFF; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+.tp-head { display: flex; justify-content: space-between; align-items: baseline; margin: 0 2px 10px; font-size: 17px; font-weight: 700; }
+.tp-card { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+.tp-line { display: flex; justify-content: space-between; gap: 12px; }
+.tp-num { font-weight: 700; color: #0A0F1A; font-variant-numeric: tabular-nums; }
+/* the story, 12 s a loop, only while on screen (site script adds is-play):
+   each bar fills in turn and its amount appears, Maya's share turns Dot
+   Blue, then her phone shows My tips; everything holds about 6 s to read */
+.tp-stage.is-play .tp-bar i { animation: tp-bar 12s ease-out infinite; animation-delay: calc(var(--i) * .5s); }
+.tp-stage.is-play .tp-amt { animation: tp-amt 12s ease-out infinite; animation-delay: calc(var(--i) * .5s); }
+.tp-stage.is-play .tp-me { animation: tp-me 12s ease-in-out infinite; }
+.tp-stage.is-play .tp-phone { animation: tp-phone 12s ease-out infinite; }
+@keyframes tp-bar { 0%, 4% { transform: scaleX(0); } 14%, 90% { transform: scaleX(1); } 97%, 100% { transform: scaleX(0); } }
+@keyframes tp-amt { 0%, 8% { opacity: 0; } 15%, 90% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes tp-me { 0%, 28% { background-color: #121826; } 33%, 90% { background-color: #2B4DFF; } 97%, 100% { background-color: #121826; } }
+@keyframes tp-phone { 0%, 34% { opacity: 0; transform: translateY(14px); } 42%, 90% { opacity: 1; transform: translateY(0); } 97%, 100% { opacity: 0; transform: translateY(14px); } }
 .cine #industries .ind-all { margin: 28px 0 0; text-align: center; font-weight: 600; }
 .cine #industries .ind-all a { color: #0A0F1A; }
 .cine #industries .ind-all a::after { content: " \2192"; }
 .cine #industries .ind-all a:hover { color: #2B4DFF; }
 @media (max-width: 860px) {
   .cine-tips { grid-template-columns: 1fr; gap: 36px; padding-top: 72px; padding-bottom: 72px; }
-  .cine-tips-video { max-width: 520px; margin: 0 auto; border-radius: 22px; }
+  .tp-stage { width: 100%; max-width: 520px; margin: 0 auto; padding: 22px; border-radius: 22px; }
+  .tp-total { font-size: 46px; }
 }
 
 /* the closing call: Get the app lands here */
@@ -331,4 +368,5 @@ html.menu-open .nav-cine {
   .st .ci-wait, .st .ci-appr,
   .nav-cine, .nav-cine .wm-type, .nav-cine .wm-dot, .nav-cine .nav-links a, .nav-cine summary { transition: none; }
   .nav-cine.is-solid { animation: none; }
+  .tp-stage .tp-bar i, .tp-stage .tp-amt, .tp-stage .tp-me, .tp-stage .tp-phone { animation: none; }
 }
