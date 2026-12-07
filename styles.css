@@ -973,6 +973,9 @@ section:not(.mist) .feature-cards li { background: var(--mist); }
 /* ---- homepage "Find your industry" (H585): every live page, grouped
    as in the Industries menu, words only ---- */
 .ind-dir { margin-top: 56px; }
+/* industries.html: the list sits straight under the page's hero (2026-12-07) */
+.ind-page { padding-top: 0; }
+.ind-page .ind-dir { margin-top: 0; }
 .ind-dir-head h3 { margin: 0; font-size: 24px; font-weight: 700; letter-spacing: -0.01em; }
 .ind-dir-head p { margin: 8px 0 0; color: var(--text-secondary); }
 .ind-dir-grid {

@@ -307,6 +307,7 @@
             </div>
           </div>
           <ul class="menu-links">
+            <li><a href="industries.html">All industries</a></li>
             <li><a href="/#product">Product</a></li>
             <li><a href="/#managers">For managers</a></li>
             <li><a href="pricing.html">Pricing</a></li>
@@ -547,6 +548,29 @@
 </section>
 
 
+  <section id="tips" class="cine-white">
+    <div class="wrap cine-tips">
+      <div class="cine-head">
+        <p class="cine-eye">Tip sharing</p>
+        <h2 class="cine-h2" style="max-width: 14ch">Tips, shared fairly.</h2>
+        <p class="cine-lead">Type in the day's cash and card tips. TEAM MATE shares them among everyone who worked that day, from their approved hours.</p>
+        <ul class="cine-ticks">
+          <li>Share by hours worked, by hours with a weighting for each role, or in equal shares.</li>
+          <li>Leave out managers, or anyone else you choose.</li>
+          <li>Every cent is handed out, and each person sees their own share in the app.</li>
+          <li>Pay it from a printable list, or send it to Xero with the timesheets.</li>
+        </ul>
+        <p class="cine-note">$2.50 a person a month, on either plan. Your business pays the tips itself; TEAM MATE never holds the money.</p>
+      </div>
+      <video class="cine-tips-video" data-band-video muted loop playsinline
+        preload="none" poster="assets/tip-pool-iphone-poster.jpg"
+        width="900" height="900"
+        aria-label="A phone shares a night's tips by hours worked: Maya, 8 hours, $240; Leo, 5 hours, $150; Amara, 3 hours, $90. Then Maya's own Timesheets screen shows My tips, $240.00.">
+        <source src="assets/tip-pool-iphone.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
   <section class="scene-band mist" id="industries" aria-labelledby="industries-h">
     <div class="wrap">
       <div class="section-head" data-reveal>
@@ -748,81 +772,7 @@
   </div>
 </div>
       </div>
-      <div data-reveal>
-<div class="ind-dir" id="find-your-industry">
-  <div class="ind-dir-head">
-    <h3>Find your industry</h3>
-    <p>25 industries, one app. Pick yours to see how TEAM MATE sets itself up for it.</p>
-  </div>
-  <div class="ind-dir-grid">
-    <div class="ind-dir-group">
-      <h4>Food, drink and hotels</h4>
-      <ul>
-        <li><a href="hospitality.html">Hospitality</a></li>
-        <li><a href="hotels.html">Hotels</a></li>
-        <li><a href="fast-food.html">Fast food</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Shops and salons</h4>
-      <ul>
-        <li><a href="retail.html">Retail</a></li>
-        <li><a href="salons.html">Hair and beauty</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Health and care</h4>
-      <ul>
-        <li><a href="clinics.html">Healthcare</a></li>
-        <li><a href="aged-care.html">Aged care</a></li>
-        <li><a href="pharmacy.html">Pharmacies</a></li>
-        <li><a href="vet-clinics.html">Vet clinics</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Children and learning</h4>
-      <ul>
-        <li><a href="childcare.html">Childcare</a></li>
-        <li><a href="tutoring.html">Tutoring</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Fitness, leisure and events</h4>
-      <ul>
-        <li><a href="gyms.html">Gyms</a></li>
-        <li><a href="swim-leisure.html">Swim centres</a></li>
-        <li><a href="events.html">Events</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Trades, cleaning and security</h4>
-      <ul>
-        <li><a href="cleaning.html">Cleaning</a></li>
-        <li><a href="security.html">Security</a></li>
-        <li><a href="construction.html">Building sites</a></li>
-        <li><a href="field-service.html">Field service</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Warehouse, factory and farm</h4>
-      <ul>
-        <li><a href="warehouse.html">Warehouses</a></li>
-        <li><a href="manufacturing.html">Factories</a></li>
-        <li><a href="farms.html">Farms</a></li>
-      </ul>
-    </div>
-    <div class="ind-dir-group">
-      <h4>Offices, councils and more</h4>
-      <ul>
-        <li><a href="call-centre.html">Call centres</a></li>
-        <li><a href="not-for-profit.html">Not-for-profits</a></li>
-        <li><a href="council.html">Councils</a></li>
-        <li><a href="franchises.html">Franchises</a></li>
-      </ul>
-    </div>
-  </div>
-</div>
-      </div>
+      <p class="ind-all" data-reveal><a href="industries.html">See every industry</a></p>
     </div>
     <video class="band-img band-video" data-reveal data-band-video muted loop playsinline
       preload="none" poster="assets/flatlay-espresso-steam-poster.jpg"
@@ -996,6 +946,8 @@
         <a href="/#product">Staff app</a>
         <a href="/#managers">For managers</a>
         <a href="/#how-it-works">How it works</a>
+        <a href="/#tips">Tip sharing</a>
+        <a href="industries.html">All industries</a>
         <a href="pricing.html">Pricing</a>
         <a href="/#faq">Questions</a>
       </nav>
@@ -1041,18 +993,19 @@
     });
     st.addEventListener('pointerleave', function(){ tilt.style.transform = ''; });
   }
-  var groups = ['.logos .label', '.logo-row', '.cine-head > *', '#industries .section-head > *', '.cine-step', '.cine-plan', '.cine-note', '#faq .section-head > *', '#get-the-app h2', '#get-the-app .cine-cta-row', '#get-the-app p'];
+  var groups = ['.logos .label', '.logo-row', '.cine-head > *', '.cine-tips-video', '#industries .section-head > *', '.cine-step', '.cine-plan', '.cine-note', '#faq .section-head > *', '#get-the-app h2', '#get-the-app .cine-cta-row', '#get-the-app p'];
   groups.forEach(function(g){ document.querySelectorAll(g).forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--d', (i * 0.11) + 's'); }); });
   var watch = [].slice.call(document.querySelectorAll('.rv'));
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('is-on'); io.unobserve(e.target); } }); }, { threshold: 0.18 });
     watch.forEach(function(el){ io.observe(el); });
   } else watch.forEach(function(el){ el.classList.add('is-on'); });
-  var vid = document.querySelector('[data-band-video]');
-  if (vid && !reduce && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function(es){ es.forEach(function(e){
-      if (e.isIntersecting) { var p = vid.play(); if (p && p.catch) p.catch(function(){}); } else vid.pause();
-    }); }, { threshold: 0.25 }).observe(vid);
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vio = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); } else v.pause();
+    }); }, { threshold: 0.25 });
+    document.querySelectorAll('[data-band-video]').forEach(function(v){ vio.observe(v); });
   }
   size(); frame();
 })();

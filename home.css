@@ -269,6 +269,24 @@ html.menu-open .nav-cine {
 .cine-note a { color: #0A0F1A; font-weight: 600; }
 .cine-note a:hover { color: #2B4DFF; }
 
+/* tip sharing (owner 2026-12-07): words on the left, the owner's square
+   iPhone film on the right in a rounded dark card (its own navy, so the
+   card edge matches the film) */
+.cine-tips { padding-top: 96px; padding-bottom: 96px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 56px; align-items: center; }
+.cine-lead { margin: 4px 0 0; font-size: 19px; line-height: 1.5; color: #4B5563; max-width: 46ch; }
+.cine-ticks { list-style: none; margin: 4px 0 8px; padding: 0; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.45; max-width: 52ch; }
+.cine-ticks li { position: relative; padding-left: 30px; }
+.cine-ticks li::before { content: ""; position: absolute; left: 0; top: .1em; width: 20px; height: 20px; border-radius: 50%; background: #E3E8FF url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.6 2.6L14 7.6' fill='none' stroke='%232B4DFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.cine-tips-video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 28px; background: #081122; box-shadow: 0 24px 70px rgba(10, 15, 26, .22); }
+.cine #industries .ind-all { margin: 28px 0 0; text-align: center; font-weight: 600; }
+.cine #industries .ind-all a { color: #0A0F1A; }
+.cine #industries .ind-all a::after { content: " \2192"; }
+.cine #industries .ind-all a:hover { color: #2B4DFF; }
+@media (max-width: 860px) {
+  .cine-tips { grid-template-columns: 1fr; gap: 36px; padding-top: 72px; padding-bottom: 72px; }
+  .cine-tips-video { max-width: 520px; margin: 0 auto; border-radius: 22px; }
+}
+
 /* the closing call: Get the app lands here */
 .cine-cta { background: #2B4DFF; color: #FFFFFF; text-align: center; }
 .cine-cta .wrap { padding-top: 96px; padding-bottom: 96px; display: flex; flex-direction: column; align-items: center; gap: 28px; }
