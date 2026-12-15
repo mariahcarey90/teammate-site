@@ -917,7 +917,10 @@
         <a class="pg-btn cine-btn-line" href="https://app.teammateapp.au/login">Sign in</a>
       </div>
       <p>Set up TEAM MATE on the web and invite your team. They get the staff app on their phone and sign in with their work email.</p>
-      <div class="cine-cta-row"><a class="pg-btn cine-btn-line" href="https://apps.apple.com/au/app/team-mate-staff-scheduling/id6843205128" target="_blank" rel="noopener">Download on the App Store</a> <a class="pg-btn cine-btn-line" href="https://play.google.com/store/apps/details?id=com.teammatehq.app" target="_blank" rel="noopener">Get it on Google Play</a></div>
+      <div class="cine-cta-row store-badges">
+        <a href="https://apps.apple.com/au/app/team-mate-staff-scheduling/id6843205128" target="_blank" rel="noopener"><img class="badge-apple" src="assets/badge-app-store.svg" alt="Download on the App Store" width="144" height="48"></a>
+        <a href="https://play.google.com/store/apps/details?id=com.teammatehq.app" target="_blank" rel="noopener"><span class="badge-google-crop"><img class="badge-google" src="assets/badge-google-play.png" alt="Get it on Google Play" width="186" height="72"></span></a>
+      </div>
     </div>
   </section>
 </main>
@@ -979,6 +982,7 @@
       </nav>
     </div>
     <div class="foot-base">Made in Melbourne. © 2026 TEAM MATE</div>
+    <p class="foot-marks">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 
@@ -1011,7 +1015,7 @@
     });
     st.addEventListener('pointerleave', function(){ tilt.style.transform = ''; });
   }
-  var groups = ['.logos .label', '.logo-row', '.cine-head > *', '.tp-stage', '#industries .section-head > *', '.cine-step', '.cine-plan', '.cine-note', '#faq .section-head > *', '#get-the-app h2', '#get-the-app .cine-cta-row', '#get-the-app p'];
+  var groups = ['.logos .label', '.logo-row', '.cine-head > *', '.tp-stage', '#industries .section-head > *', '.cine-step', '.cine-plan', '.cine-note', '#faq .section-head > *', '#get-the-app h2', '#get-the-app .cine-cta-row:not(.store-badges)', '#get-the-app p'];
   groups.forEach(function(g){ document.querySelectorAll(g).forEach(function(el, i){ el.classList.add('rv'); el.style.setProperty('--d', (i * 0.11) + 's'); }); });
   var watch = [].slice.call(document.querySelectorAll('.rv'));
   if ('IntersectionObserver' in window && !reduce) {

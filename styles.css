@@ -571,6 +571,15 @@ footer {
   font-size: 14px;
   color: rgba(255, 255, 255, 0.64);
 }
+/* the trade mark line Apple and Google ask for, on pages that show their
+   store badges (J-296) */
+.foot-marks {
+  margin: 10px 0 0;
+  max-width: 80ch;
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.6);
+}
 
 /* ---- header menus (owner 2026-10-06: industries easy to find).
         Plain <details>, so both open without JS; site.js adds

@@ -333,6 +333,23 @@ html.menu-open .nav-cine {
 .cine-btn-white { background: #FFFFFF; color: #0A0F1A; }
 .cine-btn-line { color: #FFFFFF; border: 1px solid rgba(255, 255, 255, .6); padding: 15px 29px; }
 .cine-cta p { margin: 0; max-width: 46ch; color: rgba(255, 255, 255, .85); font-size: 16px; }
+/* the store badges (owner 15 Dec 2026, J-296): Apple's and Google's own
+   black artwork, unchanged, Apple first, the same height. Store rules: no
+   recolour, no hover effect, no animation; clear space of a quarter of the
+   height each side (16 px gap). Google's PNG carries its own clear space
+   (42 of 250 px each side), so the 72 px image is cropped to its 48 px badge. */
+.store-badges { gap: 16px; align-items: center; }
+.store-badges a { display: inline-block; line-height: 0; border-radius: 8px; }
+.store-badges img { max-width: none; }
+.badge-apple { width: 144px; height: 48px; }
+.badge-google-crop { display: inline-block; width: 162px; height: 48px; overflow: hidden; }
+.badge-google { display: block; width: 186px; height: 72px; margin: -12px; }
+@media (max-width: 600px) {
+  .store-badges { gap: 12px; }
+  .badge-apple { width: 132px; height: 44px; }
+  .badge-google-crop { width: 149px; height: 44px; }
+  .badge-google { width: 171px; height: 66px; margin: -11px; }
+}
 
 /* the brand line never shrinks (owner 2026-10-21): on tablets and phones
    it keeps the old home page's size, bigger than the artifact's 8.4vw */
