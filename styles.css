@@ -552,7 +552,8 @@ footer {
   gap: 28px 32px;
   font-size: 14px;
 }
-.foot-cols nav { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.foot-cols nav,
+.foot-list { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .foot-cols a { color: rgba(255, 255, 255, 0.8); text-decoration: none; }
 .foot-cols a:hover { color: var(--blue-300); }
 /* every live industry page, two columns (H507: up to 23) */
@@ -1304,9 +1305,41 @@ body.contact main { flex: 1 0 auto; }
   .faq-list summary { font-size: 16px; padding: 18px 40px 18px 0; }
   .faq-list details p { font-size: 15px; }
 
+  /* paper this narrow (a computer printing on A4) keeps this foot */
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
   .foot-cols nav:last-child,
   .foot-cols .foot-industries { grid-column: 1 / -1; }
+}
+@media screen and (max-width: 720px) {
+  /* the foot on a phone (owner's pick "B, folded", 26 Dec 2026): site.js
+     turns each heading into a button that opens its links (.is-folding).
+     Without the script every link shows, lined up and tall enough to tap. */
+  .foot-cols { display: block; font-size: 16px; }
+  .foot-cols nav { display: block; }
+  .foot-cols nav + nav { margin-top: 28px; }
+  .foot-list { display: block; }
+  .foot-ind { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; }
+  .foot-cols a { display: flex; align-items: center; min-height: 44px; margin: 0; line-height: 1.25; color: rgba(255, 255, 255, 0.86); }
+
+  .foot-cols.is-folding { padding-top: 0; }
+  .is-folding nav { border-bottom: 1px solid rgba(255, 255, 255, 0.14); }
+  .is-folding nav + nav { margin-top: 0; }
+  .is-folding .foot-h { margin: 0; font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--white); }
+  .foot-h button {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; min-height: 56px; padding: 0; border: 0;
+    background: none; color: inherit; font: inherit; text-align: left; cursor: pointer;
+  }
+  .foot-h button::after {
+    content: ""; width: 8px; height: 8px; margin: 0 6px 4px 12px; flex: none;
+    border-right: 1.75px solid currentColor; border-bottom: 1.75px solid currentColor;
+    transform: rotate(45deg); transition: transform 200ms ease-out;
+  }
+  .foot-h button[aria-expanded="true"]::after { transform: translateY(4px) rotate(225deg); }
+  .is-folding .foot-ind,
+  .is-folding .foot-list { padding-bottom: 14px; }
+  .is-folding .foot-ind[hidden],
+  .is-folding .foot-list[hidden] { display: none; }
 }
 /* the smallest phones: "Disability care →" still fits whole on its tile
    (12px, like the tabs), and the switcher's "Disability care" tab stays
@@ -1890,3 +1923,5 @@ body.contact main { flex: 1 0 auto; }
   from { opacity: 1; }
   to { opacity: 0.6; }
 }
+
+@media (prefers-reduced-motion: reduce) { .foot-h button::after { transition: none; } }

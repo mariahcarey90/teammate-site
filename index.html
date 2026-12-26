@@ -21,8 +21,8 @@
 <link rel="icon" href="assets/tm-dot.svg" type="image/svg+xml">
 <link rel="icon" href="assets/tm-favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/tm-touch-180.png">
-<link rel="stylesheet" href="styles.css?v=64a1366abd">
-<script src="site.js?v=291b563195" defer></script>
+<link rel="stylesheet" href="styles.css?v=2b02131a42">
+<script src="site.js?v=339ddc9d10" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -146,7 +146,7 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="home.css?v=fbd45dfa1d">
+<link rel="stylesheet" href="home.css?v=ead277eb51">
 <noscript><style>.st{height:100vh}</style></noscript>
 </head>
 <body class="cine" data-ch="0">
@@ -946,7 +946,7 @@
     <div class="foot-cols">
       <nav class="foot-industries" aria-label="Industries">
         <p class="foot-h">Industries</p>
-        <div class="foot-ind">
+        <div class="foot-ind" id="foot-industries">
           <a href="hospitality.html">Hospitality</a>
           <a href="hotels.html">Hotels</a>
           <a href="fast-food.html">Fast food</a>
@@ -976,21 +976,25 @@
       </nav>
       <nav aria-label="Product">
         <p class="foot-h">Product</p>
-        <a href="/#product">Staff app</a>
-        <a href="/#managers">For managers</a>
-        <a href="/#how-it-works">How it works</a>
-        <a href="/#tips">Tip pool</a>
-        <a href="industries.html">All industries</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="/#faq">Questions</a>
+        <div class="foot-list" id="foot-product">
+          <a href="/#product">Staff app</a>
+          <a href="/#managers">For managers</a>
+          <a href="/#how-it-works">How it works</a>
+          <a href="/#tips">Tip pool</a>
+          <a href="industries.html">All industries</a>
+          <a href="pricing.html">Pricing</a>
+          <a href="/#faq">Questions</a>
+        </div>
       </nav>
       <nav aria-label="Company">
         <p class="foot-h">Company</p>
-        <a href="contact.html">Contact</a>
-        <a href="https://app.teammateapp.au/login">Sign in</a>
-        <a href="https://app.teammateapp.au/privacy">Privacy</a>
-        <a href="https://app.teammateapp.au/terms">Terms</a>
-        <a href="mailto:support@teammateapp.au">support@teammateapp.au</a>
+        <div class="foot-list" id="foot-company">
+          <a href="contact.html">Contact</a>
+          <a href="https://app.teammateapp.au/login">Sign in</a>
+          <a href="https://app.teammateapp.au/privacy">Privacy</a>
+          <a href="https://app.teammateapp.au/terms">Terms</a>
+          <a href="mailto:support@teammateapp.au">support@teammateapp.au</a>
+        </div>
       </nav>
     </div>
     <div class="foot-base">Made in Melbourne. © 2026 TEAM MATE</div>
@@ -1005,7 +1009,19 @@
       bar = document.querySelector('.nav-cine'), reel = document.querySelector('#product [role="img"]'), ticking = false, cur = -1;
   rise.classList.add('st-enter');
   var cuts = [0.17, 0.45, 0.73], stops = [0, 0.31, 0.59, 0.9];
-  function size(){ var s = Math.max(0.55, Math.min(1.12, innerHeight * 0.74 / 640)); if (innerWidth < 860) s = Math.min(s, innerWidth * 0.62 / 304); st.style.setProperty('--ps', s.toFixed(3)); }
+  var word = st.querySelector('.st-left'), tabs = st.querySelector('.st-tabs'), narrow = matchMedia('screen and (max-width: 860px)');
+  // phones: the phone is as big as fits between the word and the buttons, any spare room shared above and below it
+  function size(){
+    var s = Math.max(0.55, Math.min(1.12, innerHeight * 0.74 / 640));
+    if (narrow.matches) {
+      var top = word.offsetTop + word.offsetHeight + 18;
+      var room = tabs.offsetTop - 16 - top;
+      s = Math.max(0.5, Math.min(1.12, room / 640, innerWidth * 0.66 / 304));
+      top += Math.max(0, (room - 640 * s) / 2);
+      st.style.setProperty('--pt', top.toFixed(1) + 'px');
+    }
+    st.style.setProperty('--ps', s.toFixed(3));
+  }
   function span(){ return st.offsetHeight - innerHeight; }
   function frame(){
     ticking = false;

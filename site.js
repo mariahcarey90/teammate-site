@@ -42,6 +42,54 @@
   });
 })();
 
+// The foot of every page on a phone (owner's pick "B, folded", 26 Dec
+// 2026): each heading becomes a button that opens its own links. Wider
+// than 720px, and without this script, every link simply shows. The words
+// and links are the page's own; nothing is added or taken away.
+(function () {
+  var cols = document.querySelector(".foot-cols");
+  if (!cols || !window.matchMedia) return;
+  var phone = window.matchMedia("screen and (max-width: 720px)"); // paper shows every link
+  var navs = Array.prototype.slice.call(cols.querySelectorAll("nav")).filter(function (nav) {
+    return nav.querySelector(".foot-h") && nav.querySelector("[id]");
+  });
+  if (!navs.length) return; // a page saved before the lists had names, just after a deploy
+
+  var paper = false; // printing from a phone: open everything first
+
+  function draw() {
+    var fold = phone.matches && !paper;
+    cols.classList.toggle("is-folding", fold);
+    navs.forEach(function (nav) {
+      var h = nav.querySelector(".foot-h"), list = nav.querySelector("[id]"), b = h.querySelector("button");
+      if (!fold) {
+        if (b) h.textContent = b.textContent;
+        list.hidden = false;
+        return;
+      }
+      if (b) return;
+      b = document.createElement("button");
+      b.type = "button";
+      b.textContent = h.textContent;
+      b.setAttribute("aria-controls", list.id);
+      b.setAttribute("aria-expanded", "false");
+      b.addEventListener("click", function () {
+        list.hidden = !list.hidden;
+        b.setAttribute("aria-expanded", String(!list.hidden));
+      });
+      h.textContent = "";
+      h.appendChild(b);
+      list.hidden = true;
+    });
+  }
+
+  draw();
+  if (phone.addEventListener) phone.addEventListener("change", draw);
+  else phone.addListener(draw); // Safari before 14
+  window.addEventListener("beforeprint", function () { paper = true; draw(); });
+  window.addEventListener("afterprint", function () { paper = false; draw(); });
+})();
+
 // Homepage industry switcher (scripts/marketing-pages.mjs renders it).
 // Without this script every panel shows stacked and the tab row stays
 // hidden; with it, one industry at a time. Arrow keys, Home and End move
